@@ -6,10 +6,25 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
+  output   = "./generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  todos Todo[]
+}
+
+model Todo {
+  id Int @id @default(autoincrement())
+  title String
+  completed Boolean @default(false)
+  user User @relation(fields: [userId], references: [id])
+  userId Int
 }

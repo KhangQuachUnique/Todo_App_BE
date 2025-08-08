@@ -10,6 +10,9 @@
         "lint": "eslint ./src --ext .ts",
         "format": "prettier --write ./src"
     },
+    "prisma": {
+        "seed": "ts-node prisma/seed/index.ts"
+    },
     "keywords": [],
     "author": "",
     "license": "ISC",
